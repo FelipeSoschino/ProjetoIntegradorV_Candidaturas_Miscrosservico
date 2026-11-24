@@ -14,6 +14,8 @@ RUN apt-get update && \
 # Copiar arquivos de dependências
 COPY package*.json ./
 
+COPY prisma ./prisma
+
 # Instalar dependências
 RUN npm ci
 
@@ -30,7 +32,7 @@ ENV NODE_ENV=development
 ENV PORT=7532
 
 # Porta da aplicação
-EXPOSE 7532
+EXPOSE 7532                                                                               
 
 # Inicialização da aplicaçã
 CMD ["npm", "run", "start:prod"]
