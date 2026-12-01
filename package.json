@@ -14,14 +14,16 @@
     "token:teste": "node scripts/gerar-token.js",
     "start:dev": "npx infisical run --env=dev -- nest start --watch"
   },
-   
   "dependencies": {
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/jwt": "^11.0.0",
+    "@nestjs/microservices": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
     "@nestjs/swagger": "^11.0.0",
     "@prisma/client": "^6.0.0",
+    "amqp-connection-manager": "^5.0.1",
+    "amqplib": "^2.4.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
     "dotenv": "^16.4.5",
