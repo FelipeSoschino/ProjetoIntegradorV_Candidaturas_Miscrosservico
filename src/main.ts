@@ -14,6 +14,9 @@ async function bootstrap() {
   }
 
   const app = await NestFactory.create(AppModule);
+  app.enableCors({
+  origin: process.env.FRONT_URL?.split(',') ?? true,
+});
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -36,7 +39,11 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, document);
 
   // Escuta só em localhost (127.0.0.1): alguns PCs/redes bloqueiam 0.0.0.0 (EACCES).
+
+  
   // Para aceitar conexões de outras máquinas (ex.: deploy), defina HOST=0.0.0.0.
+
+
   await app.listen(
     Number(process.env.PORT ?? 3000),
     process.env.HOST ?? '127.0.0.1',
