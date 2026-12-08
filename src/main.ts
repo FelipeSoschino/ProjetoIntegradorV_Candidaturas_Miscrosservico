@@ -14,6 +14,9 @@ async function bootstrap() {
   }
 
   const app = await NestFactory.create(AppModule);
+  app.getHttpAdapter().get('/', (_req, res) => {
+    res.status(200).json({ service: 'candidaturas', status: 'ok' });
+  });
   app.enableCors({
   origin: process.env.FRONT_URL?.split(',') ?? true,
 });
@@ -45,8 +48,8 @@ async function bootstrap() {
 
 
   await app.listen(
-    Number(process.env.PORT ?? 7532),
-    process.env.HOST ?? '0.0.0.0',
+    Number(process.env.PORT ?? 3000),
+    process.env.HOST ?? '127.0.0.1',
   );
 }
 bootstrap();
