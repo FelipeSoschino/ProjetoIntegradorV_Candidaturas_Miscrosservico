@@ -14,9 +14,9 @@ async function bootstrap() {
   }
 
   const app = await NestFactory.create(AppModule);
-  app.getHttpAdapter().get('/', (_req, res) => {
-    res.status(200).json({ service: 'candidaturas', status: 'ok' });
-  });
+ // app.getHttpAdapter().get('/', (_req, res) => {
+   // res.status(200).json({ service: 'candidaturas', status: 'ok' });
+  //});
   app.enableCors({
   origin: process.env.FRONT_URL?.split(',') ?? true,
 });
