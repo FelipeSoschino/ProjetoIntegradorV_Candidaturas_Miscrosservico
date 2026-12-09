@@ -1,9 +1,3 @@
-// Este schema espelha as tabelas que JÁ EXISTEM no servidor (criadas pelo Workbench).
-// O usuário do banco não tem permissão de ALTER, então NÃO use `prisma db push`
-// nem `prisma migrate`. Use apenas `npx prisma generate`.
-//
-// Os @default(...) abaixo valem só no Prisma (em tempo de execução);
-// não existem como DEFAULT nas colunas do MySQL.
 
 generator client {
   provider = "prisma-client-js"
